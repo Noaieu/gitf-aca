@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A Little Surprise</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <canvas id="bg"></canvas>
+  <canvas id="fw"></canvas>
+  <div id="fade" class="dark"></div>
+  <div id="preloader">
+    <div class="pl-bg"></div>
+    <div class="pl-vig"></div>
+    <div class="pl-inner">
+      <div class="pl-heart">❤️</div>
+      <p class="pl-text">Menyiapkan kejutan</p>
+      <div class="pl-bar"><i id="plBar"></i></div>
+      <p class="pl-pct" id="plPct">0%</p>
+    </div>
+  </div>
+  <div class="vignette"></div>
+  <!-- 1. Intro -->
+  <section class="scene active" id="s1">
+    <p class="kicker">You are cordially invited</p>
+    <h1>A Little Surprise<br><em>Made With Love</em></h1>
+    <div class="line"></div>
+    <button class="btn" data-next>Tap to begin</button>
+  </section>
+
+  <!-- 2. Nama -->
+  <section class="scene" id="s2">
+    <p class="kicker">Celebrating 20 years of</p>
+    <h1 id="nama"></h1>
+    <div class="line"></div>
+    <p class="sub" id="sub"></p>
+    <button class="btn" data-next>Next →</button>
+  </section>
+
+  <!-- 3. Tiup lilin -->
+  <section class="scene" id="sCandle">
+    <p class="kicker" id="cKicker">Make a wish</p>
+    <div class="cake" id="cake">
+      <div class="candles">
+        <div class="candle"><i class="flame"></i><span class="smoke"></span></div>
+        <div class="candle"><i class="flame"></i><span class="smoke"></span></div>
+        <div class="candle"><i class="flame"></i><span class="smoke"></span></div>
+      </div>
+      <div class="tier t2"></div>
+      <div class="tier t1"></div>
+      <div class="plate"></div>
+    </div>
+    <div class="timer" id="timer">5</div>
+    <p class="sub" id="cText"></p>
+    <button class="btn" id="blowBtn">Mulai meniup</button>
+    <button class="btn hidden" id="cContinue" data-next>Continue →</button>
+  </section>
+
+  <!-- 4. Galeri foto -->
+  <section class="scene" id="s3">
+    <p class="kicker">All about you</p>
+    <div class="grid" id="grid"></div>
+    <button class="btn" data-next>Continue →</button>
+  </section>
+
+  <!-- 5. Pesan -->
+  <section class="scene" id="s4">
+    <p class="kicker" id="msgTitle"></p>
+    <div class="msg-progress"><i id="msgBar"></i></div>
+    <div class="slide-float">
+      <div class="slide">
+        <div class="slide-img"><img id="sImg" alt=""></div>
+        <p id="sText"></p>
+      </div>
+    </div>
+    <div class="nav">
+      <button id="prev">←</button>
+      <span id="pips"></span>
+      <button id="next">→</button>
+    </div>
+    <button class="btn" data-next>Continue →</button>
+  </section>
+
+  <!-- 6. Finale -->
+  <section class="scene" id="s5">
+    <h1 class="big">Happy 20th Birthday</h1>
+    <p class="sub" id="penutup"></p>
+    <button class="heart-btn" id="heart" aria-label="Sentuh untuk kembang api">❤️</button>
+    <p class="hint" id="hint">sentuh hatinya</p>
+    <button class="btn" id="replay">Hadiah 🎁</button>
+  </section>
+
+  <audio id="musik" loop preload="auto"></audio>
+  <button class="music-btn hidden" id="musicBtn" aria-label="Putar atau jeda musik">🎵</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
